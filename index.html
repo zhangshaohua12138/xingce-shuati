@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#f5f6fa" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<title>行测刷题 · 真题题库</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="favicon.svg" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app" class="app">
+  <main id="view" class="view"></main>
+  <nav id="tabbar" class="tabbar">
+    <a class="tab" data-tab="home" href="#/home">
+      <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span>刷题</span>
+    </a>
+    <a class="tab" data-tab="wrong" href="#/wrong">
+      <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16.2a.8.8 0 0 1-1.25.66L12 17.2l-5.75 3.66A.8.8 0 0 1 5 20.2V4a1 1 0 0 1 1-1z"/></svg>
+      <span>错题本</span>
+      <i id="wrongBadge" class="badge" hidden></i>
+    </a>
+    <a class="tab" data-tab="stats" href="#/stats">
+      <svg viewBox="0 0 24 24"><path d="M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z"/></svg>
+      <span>记录</span>
+    </a>
+  </nav>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Cloudflare Pages 专用，Vercel 不识别
+_headers
+
+# 本地凭证与链接信息，绝不能发布
+.env.local
+.env
+.env.*
+.vercel
