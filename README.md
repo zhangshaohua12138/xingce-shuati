@@ -2,6 +2,8 @@
 
 移动端优先的公务员行测刷题 Web App：**27,362 道真题**（2016–2026 国考 + 省考），纯静态、零构建、零依赖，可添加到手机主屏当 PWA 用。
 
+在线使用：https://zhangshaohua12138.github.io/xingce-shuati/
+
 题库数据来自 [ERRRC/xingcezhenti](https://github.com/ERRRC/xingcezhenti)，本项目只做刷题前端。
 
 ## 功能
