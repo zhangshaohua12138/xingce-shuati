@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: app.js 语法检查
+        run: node --check app.js
+
+      - name: 题库完整性检查
+        run: |
+          node -e '
+            const fs = require("fs");
+            const idx = JSON.parse(fs.readFileSync("data/index.json", "utf8"));
+            let total = 0;
+            const missing = [];
+            for (const c of idx.chunks) {
+              const p = "data/" + c.f;
+              if (!fs.existsSync(p)) { missing.push(c.f); continue; }
+              const d = JSON.parse(fs.readFileSync(p, "utf8"));
+              if (!Array.isArray(d.items)) { console.error("chunk " + c.f + " 缺少 items"); process.exit(1); }
+              if (d.items.length !== c.n) {
+                console.error("chunk " + c.f + ": 期望 " + c.n + " 题，实际 " + d.items.length);
+                process.exit(1);
+              }
+              total += d.items.length;
+            }
+            if (missing.length) { console.error("缺失分片: " + missing.join(", ")); process.exit(1); }
+            if (total !== idx.count) { console.error("总题数 " + total + " != index.count " + idx.count); process.exit(1); }
+            console.log("ok: " + total + " 题 / " + idx.chunks.length + " 分片 / " + idx.papers.length + " 套试卷");
+          '
+
+      - name: PWA 清单检查
+        run: |
+          node -e '
+            const fs = require("fs");
+            const m = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+            for (const k of ["name", "short_name", "start_url", "icons"]) {
+              if (!m[k]) { console.error("manifest 缺少 " + k); process.exit(1); }
+            }
+            if (!fs.existsSync("index.html")) { console.error("缺少 index.html"); process.exit(1); }
+            console.log("ok: manifest 与入口文件齐全");
+          '
