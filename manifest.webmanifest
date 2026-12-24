@@ -1,7 +1,7 @@
 {
-  "name": "行测刷题 · 真题题库",
-  "short_name": "行测刷题",
-  "description": "公务员行测真题刷题：按题型练习、随机组卷、错题本",
+  "name": "行测真题刷题 · 知几",
+  "short_name": "知几行测",
+  "description": "知几 · 公务员行测真题刷题：按题型练习、随机组卷、错题本",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
