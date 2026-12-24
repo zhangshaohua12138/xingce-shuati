@@ -1,4 +1,4 @@
-/* 行测真题刷题 · 移动端 Web App
+/* 行测真题刷题 · 知几（移动端 Web App）
  * 数据来源: https://github.com/ERRRC/xingcezhenti
  * 题库：27,000+ 道真题（2016-2026），本地 chunk 按需加载
  */
@@ -340,6 +340,7 @@
 
     var html = ''
       + '<div class="hero">'
+      + '  <p class="by">知几 · 开源行测刷题</p>'
       + '  <h2>行测真题刷题</h2>'
       + '  <p>2016—2026 国考 / 省考 / 联考 / 选调真题</p>'
       + '  <div class="hero-stats">'
