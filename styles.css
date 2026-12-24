@@ -54,6 +54,8 @@ button{font-family:inherit}
 }
 .hero:after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
 .hero:before{content:"";position:absolute;right:36px;bottom:-70px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.10)}
+.hero .by{margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.16em;opacity:.82;display:flex;align-items:center;gap:6px}
+.hero .by:before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;opacity:.85}
 .hero h2{margin:0 0 6px;font-size:20px;font-weight:700;letter-spacing:.5px}
 .hero p{margin:0;font-size:13px;opacity:.88}
 .hero-stats{display:flex;gap:22px;margin-top:16px;position:relative;z-index:1}
